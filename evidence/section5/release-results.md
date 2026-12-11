@@ -1,6 +1,12 @@
-# Section 5 Local Staging Demonstration
+# Section 5 Staging Results
 
-## Run and release baseline
+## GitHub Actions run on 11 December 2026
+
+Pull request #1 passed the four API checks, both Compose validations and the image smoke tests. After the merge, the run on `main` tested and deployed the same image on a temporary GitHub-hosted runner. The commit was `e78d29af91f5cdea23c74fd6e80e5f82d2fe0e29` and the image ID was `sha256:7cf67b65275da67f864681a202111d98df15750aba1b76e1c6f7ac2b499c42d5`. [Pull request](https://github.com/JEGSON/fraud-evidence-checker/pull/1) · [Pull request checks](https://github.com/JEGSON/fraud-evidence-checker/actions/runs/48804052113) · [Staging run and logs](https://github.com/JEGSON/fraud-evidence-checker/actions/runs/48804162961)
+
+The first faulty release was blocked before build. The second passed the health check but failed the missing-channel check in staging. The deploy script restored the original image and verified all four API responses. Starting the restored worker took 1.909 s and verifying it took 0.157 s on that runner. GitHub saved the staging logs as the `section-5-staging-evidence` artifact. [Staging job](https://github.com/JEGSON/fraud-evidence-checker/actions/runs/48804162961/job/150049864370)
+
+## Local run on 10 December 2026
 
 The run started on 10 December 2026 at 23:39:33 London time on Darwin arm64 with Python 3.12.14, Docker Engine 29.0.1 and Docker Compose 2.40.3-desktop.1. The trigger was a manual local invocation of the script used by the GitHub Actions job. The project directory contained the Section 3 source, pinned dependencies and synthetic fixtures, with no Git repository metadata or authorised GitHub remote. No hosted workflow ran. In GitHub, the job permits pull requests and branch pushes whose branch matches the repository's actual default branch from the event. Other branch pushes skip the job. [GitHub workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
 
