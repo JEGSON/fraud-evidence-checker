@@ -18,12 +18,17 @@ PY
 
 run=$(date -u +%Y%m%d%H%M%S)
 project=fraud-evidence-section5-$run
-good_tag=fraud-evidence-checker:section5-good-$run
+good_tag=${VERIFIED_IMAGE_TAG:-fraud-evidence-checker:section5-good-$run}
 blocked_tag=fraud-evidence-checker:section5-blocked-$run
 candidate_tag=fraud-evidence-checker:section5-stage-fault-$run
 url=http://127.0.0.1:$port
-out=$PROJECT_DIR/evidence/section5/run-$run
+evidence_dir=evidence/section5/run-$run
+out=$PROJECT_DIR/$evidence_dir
 mkdir -- "$out"
+if [[ -n ${GITHUB_OUTPUT:-} ]]; then
+    printf 'evidence_dir=%s\n' "$evidence_dir" >> "$GITHUB_OUTPUT"
+    unset GITHUB_OUTPUT
+fi
 mkdir -p -- "$DEVOPS_DIR/.work"
 work=$(mktemp -d "$DEVOPS_DIR/.work/demo.XXXXXXXX")
 monitor_pid=
@@ -48,16 +53,23 @@ identity() {
     docker inspect --format '{{.Id}} {{.Image}}' "$1"
 }
 
-printf 'Local staging demonstration | COM7333 Section 5\n'
+run_label='Local staging demonstration'
+if [[ ${GITHUB_ACTIONS:-} == true ]]; then
+    run_label='GitHub Actions staging demonstration'
+fi
+printf '%s | COM7333 Section 5\n' "$run_label"
 printf 'Run started: %s UTC | staging project: %s | host port: %s\n' \
     "$(date -u '+%Y-%m-%d %H:%M:%S')" "$project" "$port"
-printf 'Trigger: manual invocation of the same reusable CI script referenced by GitHub Actions.\n'
+if [[ ${GITHUB_ACTIONS:-} == true ]]; then
+    printf 'Trigger: %s | commit: %s\n' "$GITHUB_EVENT_NAME" "$GITHUB_SHA"
+else
+    printf 'Trigger: manual invocation.\n'
+fi
 uname -srm
 "$PYTHON_BIN" --version
 docker version --format 'Docker Engine {{.Server.Version}}'
 docker compose version
 git -C "$PROJECT_DIR" status --short --branch || true
-printf 'GitHub Actions execution: local staging demonstration only.\n'
 printf 'Original Section 3 worker before the release exercise:\n'
 original_id=$(original ps --quiet worker)
 if [[ -n $original_id ]]; then
@@ -69,7 +81,16 @@ fi
     > "$out/source-baseline.sha256"
 
 printf '\n=== Known-good release ===\n'
-bash "$DEVOPS_DIR/ci.sh" "$PROJECT_DIR" "$good_tag"
+if [[ -n ${VERIFIED_IMAGE_TAG:-} || -n ${VERIFIED_IMAGE_ID:-} ]]; then
+    if [[ -z ${VERIFIED_IMAGE_TAG:-} || -z ${VERIFIED_IMAGE_ID:-} ||
+          $(image_id "$good_tag") != "$VERIFIED_IMAGE_ID" ]]; then
+        printf 'The staging image does not match the image verified by CI.\n' >&2
+        exit 1
+    fi
+    printf 'Using the image verified by CI: %s %s\n' "$good_tag" "$VERIFIED_IMAGE_ID"
+else
+    bash "$DEVOPS_DIR/ci.sh" "$PROJECT_DIR" "$good_tag"
+fi
 bash "$DEVOPS_DIR/deploy.sh" "$project" "$port" "$good_tag"
 good_cid=$(staging ps --quiet worker)
 good_identity=$(identity "$good_cid")
@@ -103,7 +124,7 @@ PY
 
 printf '\n=== Pre-deployment contract regression ===\n'
 {
-    printf 'Local staging demonstration | BLOCKED RELEASE | %s at port %s\n' "$project" "$port"
+    printf '%s | BLOCKED RELEASE | %s at port %s\n' "$run_label" "$project" "$port"
     printf 'Candidate tag (proposed): %s\n' "$blocked_tag"
     if bash "$DEVOPS_DIR/ci.sh" "$work/pre" "$blocked_tag"; then
         printf 'ERROR: the injected regression unexpectedly passed.\n' >&2
@@ -143,7 +164,7 @@ wait "$monitor_pid"
 monitor_pid=
 
 {
-    printf 'Local staging demonstration | RESTORED RELEASE | %s at port %s\n' "$project" "$port"
+    printf '%s | RESTORED RELEASE | %s at port %s\n' "$run_label" "$project" "$port"
     grep -E '^(STAGING REJECTED:|Restoring recorded image:|TIMING rollback|ROLLBACK VERIFIED:)' "$out/post-deployment.txt"
     restored_id=$(docker inspect --format '{{.Image}}' "$(staging ps --quiet worker)")
     [[ $restored_id == "$good_image" ]]
@@ -161,5 +182,5 @@ if [[ -n $original_id ]]; then
     "$PYTHON_BIN" "$DEVOPS_DIR/check_api.py" --url http://127.0.0.1:18080 --only health
 fi
 (cd "$PROJECT_DIR" && shasum -a 256 -c "$out/source-baseline.sha256")
-printf 'Local staging demonstration complete at %s UTC. Evidence: evidence/section5/run-%s/\n' \
-    "$(date -u '+%Y-%m-%d %H:%M:%S')" "$run"
+printf '%s complete at %s UTC. Evidence: %s/\n' \
+    "$run_label" "$(date -u '+%Y-%m-%d %H:%M:%S')" "$evidence_dir"

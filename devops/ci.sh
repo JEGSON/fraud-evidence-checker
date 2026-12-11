@@ -48,3 +48,6 @@ built_id=$(image_id "$image_tag")
 printf 'Built release %s with image ID %s\n' "$image_tag" "$built_id"
 timed ci.smoke smoke "$built_id"
 printf 'RELEASE CHECKS PASSED: %s %s\n' "$image_tag" "$built_id"
+if [[ -n ${GITHUB_OUTPUT:-} ]]; then
+    printf 'image_id=%s\n' "$built_id" >> "$GITHUB_OUTPUT"
+fi
