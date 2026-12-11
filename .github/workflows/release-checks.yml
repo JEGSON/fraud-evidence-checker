@@ -12,6 +12,10 @@ jobs:
   release-checks:
     if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHON_BIN: python
+      IMAGE_TAG: fraud-evidence-checker:ci-${{ github.sha }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -22,6 +26,20 @@ jobs:
       - name: Install pinned checker dependencies
         run: python -m pip install -r requirements.txt
       - name: Test, validate, build once and smoke-test the image
+        id: ci
+        run: bash devops/ci.sh . "$IMAGE_TAG"
+      - name: Deploy to temporary staging and verify rollback
+        id: staging
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
         env:
-          PYTHON_BIN: python
-        run: bash devops/ci.sh . "fraud-evidence-checker:ci-$GITHUB_SHA"
+          VERIFIED_IMAGE_TAG: ${{ env.IMAGE_TAG }}
+          VERIFIED_IMAGE_ID: ${{ steps.ci.outputs.image_id }}
+        run: bash devops/run_demo.sh 18081
+      - name: Save staging evidence
+        if: always() && steps.staging.outputs.evidence_dir != ''
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: section-5-staging-evidence
+          path: ${{ steps.staging.outputs.evidence_dir }}
+          if-no-files-found: error
+          retention-days: 30
