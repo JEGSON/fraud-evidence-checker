@@ -1,0 +1,27 @@
+{
+  "python": "3.12.14",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "architecture": "arm64",
+  "seed": 7333,
+  "numeric_library_threads_during_training": 1,
+  "packages": {
+    "contourpy": "1.3.2",
+    "cycler": "0.12.1",
+    "fonttools": "4.58.1",
+    "joblib": "1.5.1",
+    "kiwisolver": "1.4.8",
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "packaging": "25.0",
+    "pandas": "2.2.3",
+    "pillow": "11.2.1",
+    "pyparsing": "3.2.3",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2025.2",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.17.1",
+    "six": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "tzdata": "2025.2"
+  }
+}

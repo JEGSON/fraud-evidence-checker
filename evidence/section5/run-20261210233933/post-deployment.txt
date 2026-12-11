@@ -1,0 +1,57 @@
+Running image ID: sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING staging.verify-previous 137 ms (exit 0)
+Recorded known-good release: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+Deploying fraud-evidence-checker:section5-stage-fault-20261210233933 sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed to fraud-evidence-section5-20261210233933 at 127.0.0.1:18081
+ Container fraud-evidence-section5-20261210233933-worker-1  Recreate
+ Container fraud-evidence-section5-20261210233933-worker-1  Recreated
+ Container fraud-evidence-section5-20261210233933-worker-1  Starting
+ Container fraud-evidence-section5-20261210233933-worker-1  Started
+ Container fraud-evidence-section5-20261210233933-worker-1  Waiting
+ Container fraud-evidence-section5-20261210233933-worker-1  Healthy
+TIMING staging.start 2095 ms (exit 0)
+Running image ID: sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+FAIL missing-channel: expected HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+  observed HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 3/4 passed
+TIMING staging.verify-candidate 211 ms (exit 1)
+STAGING REJECTED: fraud-evidence-checker:section5-stage-fault-20261210233933 sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed
+Rejected worker log excerpt:
+worker-1  | [2026-12-10 23:39:44,803] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.391
+worker-1  | [2026-12-10 23:39:45,051] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,054] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=3.605
+worker-1  | [2026-12-10 23:39:45,265] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,265] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.195
+worker-1  | [2026-12-10 23:39:45,474] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,474] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.340
+worker-1  | [2026-12-10 23:39:45,681] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,681] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.138
+worker-1  | [2026-12-10 23:39:45,699] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,699] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.268
+worker-1  | [2026-12-10 23:39:45,701] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,701] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.236
+worker-1  | [2026-12-10 23:39:45,703] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,711] INFO in app: case_check finished http_status=400 outcome=request_error duration_ms=7.708
+Restoring recorded image: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+ Container fraud-evidence-section5-20261210233933-worker-1  Recreate
+ Container fraud-evidence-section5-20261210233933-worker-1  Recreated
+ Container fraud-evidence-section5-20261210233933-worker-1  Starting
+ Container fraud-evidence-section5-20261210233933-worker-1  Started
+ Container fraud-evidence-section5-20261210233933-worker-1  Waiting
+ Container fraud-evidence-section5-20261210233933-worker-1  Healthy
+TIMING rollback.start 2135 ms (exit 0)
+Running image ID: sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING rollback.verify 164 ms (exit 0)
+ROLLBACK VERIFIED: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="section5-release" name="Release checks and rollback">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1200" pageHeight="504">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="commit" value="&lt;b&gt;Commit or pull request&lt;/b&gt;&lt;br&gt;Local source snapshot" vertex="1" parent="1" style="rounded=1;arcSize=12;fontFamily=Helvetica;fontSize=15;fontColor=#172F45;whiteSpace=wrap;html=1;fillColor=#EDF4F9;strokeColor=#2C6083;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="29" y="149" width="190" height="88" />
+        </mxCell>
+        <mxCell id="test" value="&lt;b&gt;CI contract checks&lt;/b&gt;&lt;br&gt;Assert status and JSON&lt;br&gt;Validate Compose" vertex="1" parent="1" style="rounded=1;arcSize=12;fontFamily=Helvetica;fontSize=15;fontColor=#172F45;whiteSpace=wrap;html=1;fillColor=#EDF4F9;strokeColor=#2C6083;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="258" y="149" width="190" height="88" />
+        </mxCell>
+        <mxCell id="build" value="&lt;b&gt;Build once&lt;/b&gt;&lt;br&gt;Record SHA-256 image ID&lt;br&gt;Smoke-test that image" vertex="1" parent="1" style="rounded=1;arcSize=12;fontFamily=Helvetica;fontSize=15;fontColor=#172F45;whiteSpace=wrap;html=1;fillColor=#EDF4F9;strokeColor=#2C6083;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="487" y="149" width="190" height="88" />
+        </mxCell>
+        <mxCell id="deploy" value="&lt;b&gt;Deploy to staging&lt;/b&gt;&lt;br&gt;Use selected image&lt;br&gt;Record prior good ID" vertex="1" parent="1" style="rounded=1;arcSize=12;fontFamily=Helvetica;fontSize=15;fontColor=#172F45;whiteSpace=wrap;html=1;fillColor=#EDF4F9;strokeColor=#2C6083;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="716" y="149" width="190" height="88" />
+        </mxCell>
+        <mxCell id="verify" value="&lt;b&gt;Verify staging&lt;/b&gt;&lt;br&gt;Check health and case results" vertex="1" parent="1" style="rounded=1;arcSize=12;fontFamily=Helvetica;fontSize=15;fontColor=#172F45;whiteSpace=wrap;html=1;fillColor=#EDF4F9;strokeColor=#2C6083;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="945" y="149" width="224" height="88" />
+        </mxCell>
+        <mxCell id="block" value="&lt;b&gt;Block promotion&lt;/b&gt;&lt;br&gt;Keep working release" vertex="1" parent="1" style="rounded=1;arcSize=12;fontFamily=Helvetica;fontSize=15;fontColor=#172F45;whiteSpace=wrap;html=1;fillColor=#FFF4E7;strokeColor=#9D4F18;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="258" y="346" width="190" height="88" />
+        </mxCell>
+        <mxCell id="restore" value="&lt;b&gt;Restore previous image&lt;/b&gt;&lt;br&gt;Verify ID, health and case checks" vertex="1" parent="1" style="rounded=1;arcSize=12;fontFamily=Helvetica;fontSize=15;fontColor=#172F45;whiteSpace=wrap;html=1;fillColor=#FFF4E7;strokeColor=#9D4F18;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="658" y="346" width="250" height="88" />
+        </mxCell>
+        <mxCell id="keep" value="&lt;b&gt;Keep verified release&lt;/b&gt;&lt;br&gt;Promote only after checks" vertex="1" parent="1" style="rounded=1;arcSize=12;fontFamily=Helvetica;fontSize=15;fontColor=#172F45;whiteSpace=wrap;html=1;fillColor=#EAF5EE;strokeColor=#2C6A51;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="945" y="346" width="224" height="88" />
+        </mxCell>
+        <mxCell id="title" value="Release checks and rollback" vertex="1" parent="1" style="text;align=left;verticalAlign=middle;html=1;fontFamily=Helvetica;fontSize=33;fontColor=#172F45;fontStyle=1;fillColor=none;strokeColor=none;">
+          <mxGeometry as="geometry" x="28" y="22" width="1000" height="42" />
+        </mxCell>
+        <mxCell id="context" value="Local staging demonstration" vertex="1" parent="1" style="text;align=left;verticalAlign=middle;html=1;fontFamily=Helvetica;fontSize=17;fontColor=#2C6083;fontStyle=0;fillColor=none;strokeColor=none;">
+          <mxGeometry as="geometry" x="29" y="76" width="1000" height="28" />
+        </mxCell>
+        <mxCell id="test-fail" value="Tests fail" vertex="1" parent="1" style="text;align=left;verticalAlign=middle;html=1;fontFamily=Helvetica;fontSize=14;fontColor=#9D4F18;fontStyle=0;fillColor=none;strokeColor=none;">
+          <mxGeometry as="geometry" x="250" y="270" width="96" height="26" />
+        </mxCell>
+        <mxCell id="image-fail" value="CI fails" vertex="1" parent="1" style="text;align=left;verticalAlign=middle;html=1;fontFamily=Helvetica;fontSize=14;fontColor=#9D4F18;fontStyle=0;fillColor=none;strokeColor=none;">
+          <mxGeometry as="geometry" x="469" y="358" width="106" height="26" />
+        </mxCell>
+        <mxCell id="stage-fail" value="Staging check fails" vertex="1" parent="1" style="text;align=left;verticalAlign=middle;html=1;fontFamily=Helvetica;fontSize=14;fontColor=#9D4F18;fontStyle=0;fillColor=none;strokeColor=none;">
+          <mxGeometry as="geometry" x="783" y="265" width="150" height="26" />
+        </mxCell>
+        <mxCell id="pass" value="Checks pass" vertex="1" parent="1" style="text;align=left;verticalAlign=middle;html=1;fontFamily=Helvetica;fontSize=14;fontColor=#2C6A51;fontStyle=0;fillColor=none;strokeColor=none;">
+          <mxGeometry as="geometry" x="1111" y="270" width="89" height="26" />
+        </mxCell>
+        <mxCell id="edge-0" edge="1" parent="1" source="commit" target="test" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#2C6083;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" edge="1" parent="1" source="test" target="build" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#2C6083;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" edge="1" parent="1" source="build" target="deploy" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#2C6083;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" edge="1" parent="1" source="deploy" target="verify" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#2C6083;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" edge="1" parent="1" source="test" target="block" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#9D4F18;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" edge="1" parent="1" source="build" target="block" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#9D4F18;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="582" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" edge="1" parent="1" source="verify" target="restore" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#9D4F18;strokeWidth=2;endArrow=block;endFill=1;exitX=0.23;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="996.52" y="291" />
+              <mxPoint x="783" y="291" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" edge="1" parent="1" source="verify" target="keep" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeColor=#2C6A51;strokeWidth=2;endArrow=block;endFill=1;exitX=0.7;exitY=1;entryX=0.7;entryY=0;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

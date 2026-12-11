@@ -1,0 +1,27 @@
+name: Fraud evidence checker release checks
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  release-checks:
+    if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned checker dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test, validate, build once and smoke-test the image
+        env:
+          PYTHON_BIN: python
+        run: bash devops/ci.sh . "fraud-evidence-checker:ci-$GITHUB_SHA"

@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="fraud-evidence-workflow" name="Fraud evidence workflow">
+    <mxGraphModel dx="1180" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="770" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tested-panel" value="" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F1F6FA;strokeColor=#C4D5E2;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="95" width="1120" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="proposed-panel" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F8FAF6;strokeColor=#A9C1A6;dashed=1;dashPattern=6 4;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="375" width="1120" height="345" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="Fraud evidence checker workflow" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=33;fontStyle=1;fontColor=#172B3A;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="26" width="1080" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="tested-heading" value="Tested locally with Docker Compose" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=21;fontStyle=1;fontColor=#203E56;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="54" y="119" width="1040" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="fixtures" value="&lt;b&gt;Synthetic fixtures&lt;/b&gt;&lt;br&gt;Complete, missing channel&lt;br&gt;and malformed JSON" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;strokeColor=#6686A0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#172B3A;" vertex="1" parent="1">
+          <mxGeometry x="55" y="191" width="185" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;VS Code terminal&lt;/b&gt;&lt;br&gt;curl sends one case&lt;br&gt;and measures total time" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;strokeColor=#6686A0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#172B3A;" vertex="1" parent="1">
+          <mxGeometry x="310" y="191" width="185" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker" value="&lt;b&gt;Compose worker&lt;/b&gt;&lt;br&gt;Gunicorn and Flask&lt;br&gt;127.0.0.1:18080 → 8080" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fillColor=#DCEBF6;strokeColor=#345A76;strokeWidth=2;fontFamily=Helvetica;fontSize=15;fontColor=#172B3A;" vertex="1" parent="1">
+          <mxGeometry x="664" y="191" width="194" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="logs" value="&lt;b&gt;Worker logs&lt;/b&gt;&lt;br&gt;HTTP status, outcome&lt;br&gt;and server elapsed time" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;strokeColor=#6686A0;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#172B3A;" vertex="1" parent="1">
+          <mxGeometry x="940" y="191" width="185" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="fixtures-to-client" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#345A76;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="fixtures" target="client">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="client-to-worker" value="POST /cases/check&lt;br&gt;GET /health" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#345A76;endArrow=block;endFill=1;exitX=1;exitY=0.29;entryX=0;entryY=0.29;fontFamily=Helvetica;fontSize=13;fontColor=#203E56;labelBackgroundColor=#F1F6FA;" edge="1" parent="1" source="client" target="worker">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-19" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="worker-to-client" value="HTTP status and JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#345A76;endArrow=block;endFill=1;exitX=0;exitY=0.72;entryX=1;entryY=0.72;fontFamily=Helvetica;fontSize=13;fontColor=#203E56;labelBackgroundColor=#F1F6FA;" edge="1" parent="1" source="worker" target="client">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="13" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="worker-to-logs" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#345A76;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="worker" target="logs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="proposed-heading" value="Proposed Section 2 integrations" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=21;fontStyle=1;fontColor=#31543D;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="54" y="397" width="1040" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="queue" value="&lt;b&gt;Section 2 queue&lt;/b&gt;&lt;br&gt;Case ID, evidence version&lt;br&gt;and evidence reference" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fillColor=#FFFFFF;strokeColor=#658670;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=15;fontColor=#243D2B;" vertex="1" parent="1">
+          <mxGeometry x="55" y="460" width="185" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="consumers" value="&lt;b&gt;Evidence-check workers&lt;/b&gt;&lt;br&gt;Consume queued jobs&lt;br&gt;and reuse validation rules" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fillColor=#E6F0E6;strokeColor=#4C785B;strokeWidth=2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=15;fontColor=#243D2B;" vertex="1" parent="1">
+          <mxGeometry x="330" y="460" width="208" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="result" value="&lt;b&gt;Check result&lt;/b&gt;&lt;br&gt;One result per case&lt;br&gt;and evidence version" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fillColor=#FFFFFF;strokeColor=#658670;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=15;fontColor=#243D2B;" vertex="1" parent="1">
+          <mxGeometry x="645" y="460" width="185" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="workspace" value="&lt;b&gt;Specialist workspace&lt;/b&gt;&lt;br&gt;See evidence gaps&lt;br&gt;and review the case" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fillColor=#FFFFFF;strokeColor=#658670;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=15;fontColor=#243D2B;" vertex="1" parent="1">
+          <mxGeometry x="930" y="460" width="195" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="autoscaler" value="&lt;b&gt;Queue-based autoscaler&lt;/b&gt;&lt;br&gt;Adjusts worker replicas" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fillColor=#FFFFFF;strokeColor=#658670;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=15;fontColor=#243D2B;" vertex="1" parent="1">
+          <mxGeometry x="55" y="610" width="185" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="store" value="&lt;b&gt;Private evidence store&lt;/b&gt;&lt;br&gt;Versioned evidence records" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fillColor=#FFFFFF;strokeColor=#658670;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=15;fontColor=#243D2B;" vertex="1" parent="1">
+          <mxGeometry x="330" y="610" width="208" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="queue-to-consumers" value="Deliver job" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#4C785B;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.42;entryX=0;entryY=0.42;fontFamily=Helvetica;fontSize=13;fontColor=#31543D;labelBackgroundColor=#F8FAF6;" edge="1" parent="1" source="queue" target="consumers">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="consumers-to-result" value="Store outcome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#4C785B;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.42;entryX=0;entryY=0.42;fontFamily=Helvetica;fontSize=13;fontColor=#31543D;labelBackgroundColor=#F8FAF6;" edge="1" parent="1" source="consumers" target="result">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="result-to-workspace" value="Show result" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#4C785B;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.42;entryX=0;entryY=0.42;fontFamily=Helvetica;fontSize=13;fontColor=#31543D;labelBackgroundColor=#F8FAF6;" edge="1" parent="1" source="result" target="workspace">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-12" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="queue-to-autoscaler" value="Queue depth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#4C785B;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontFamily=Helvetica;fontSize=13;fontColor=#31543D;labelBackgroundColor=#F8FAF6;" edge="1" parent="1" source="queue" target="autoscaler">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="-46" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="autoscaler-to-consumers" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#4C785B;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.82;" edge="1" parent="1" source="autoscaler" target="consumers">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="284" y="647"/><mxPoint x="284" y="537"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="consumers-to-store" value="Fetch requested version" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#4C785B;endArrow=block;endFill=1;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontFamily=Helvetica;fontSize=13;fontColor=#31543D;labelBackgroundColor=#F8FAF6;" edge="1" parent="1" source="consumers" target="store">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="87" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="settlement-note" value="Acknowledge the job after the versioned result is committed." style="text;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#31543D;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="645" y="610" width="460" height="74" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

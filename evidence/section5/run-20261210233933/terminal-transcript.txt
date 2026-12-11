@@ -1,0 +1,298 @@
+Local staging demonstration | COM7333 Section 5
+Run started: 2026-12-10 23:39:33 UTC | staging project: fraud-evidence-section5-20261210233933 | host port: 18081
+Trigger: manual invocation of the same reusable CI script referenced by GitHub Actions.
+Darwin 27.0.0 arm64
+Python 3.12.14
+Docker Engine 29.0.1
+Docker Compose version v2.40.3-desktop.1
+fatal: not a git repository (or any of the parent directories): .git
+GitHub Actions execution: local staging demonstration only.
+Original Section 3 worker before the release exercise:
+fdcf02ce5df5718e4602b459efbcd29a84feb713ffb1d664a4fe36a53051cb43 sha256:5f7cc4eb6d039d297eec5b55dd3f496f7923e78daa104620a9939ca14b10e935
+PASS health: HTTP 200 {"status": "ok"}
+Contract checks: 1/1 passed
+
+=== Known-good release ===
+PASS health: HTTP 200 {"status": "ok"}
+[2026-12-10 23:39:33,960] INFO in app: case_check started
+[2026-12-10 23:39:33,961] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.323
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+[2026-12-10 23:39:33,961] INFO in app: case_check started
+[2026-12-10 23:39:33,961] INFO in app: case_check finished http_status=200 outcome=missing_evidence duration_ms=0.171
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+[2026-12-10 23:39:33,962] INFO in app: case_check started
+[2026-12-10 23:39:33,962] INFO in app: case_check finished http_status=400 outcome=request_error duration_ms=0.079
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING ci.contract 220 ms (exit 0)
+TIMING ci.compose-source 60 ms (exit 0)
+TIMING ci.compose-staging 57 ms (exit 0)
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 295B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 80B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 64B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY app.py .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:08a807bcfb257656271e424e0f430d52bc5aa35b8726a5a4891de98fa89fc7dc done
+#11 exporting config sha256:6dded4999185d983eb1c54e5548854c9a995461f4d047a424df83ca2905d1cec done
+#11 exporting attestation manifest sha256:a5ed429b27c88910994fa1b8c5048e9c6e2d88f8f657e98d45578b41ed22c8d8 done
+#11 exporting manifest list sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e done
+#11 naming to docker.io/library/fraud-evidence-checker:section5-good-20261210233933 done
+#11 unpacking to docker.io/library/fraud-evidence-checker:section5-good-20261210233933 done
+#11 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/jkxstjyca3s2yu163n1vh79c3
+TIMING ci.build 2166 ms (exit 0)
+Built release fraud-evidence-checker:section5-good-20261210233933 with image ID sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+Smoke testing exact image sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e at http://127.0.0.1:54643
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING ci.smoke 675 ms (exit 0)
+RELEASE CHECKS PASSED: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+First deployment: no prior release exists for rollback.
+Deploying fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e to fraud-evidence-section5-20261210233933 at 127.0.0.1:18081
+ Network fraud-evidence-section5-20261210233933_default  Creating
+ Network fraud-evidence-section5-20261210233933_default  Created
+ Container fraud-evidence-section5-20261210233933-worker-1  Creating
+ Container fraud-evidence-section5-20261210233933-worker-1  Created
+ Container fraud-evidence-section5-20261210233933-worker-1  Starting
+ Container fraud-evidence-section5-20261210233933-worker-1  Started
+ Container fraud-evidence-section5-20261210233933-worker-1  Waiting
+ Container fraud-evidence-section5-20261210233933-worker-1  Healthy
+TIMING staging.start 2017 ms (exit 0)
+Running image ID: sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING staging.verify-candidate 196 ms (exit 0)
+STAGING VERIFIED: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+Known-good container and image: 6cb309eef9590a893e1ffe0549f6d0c72979320c46d31c2e78ec0bbd9437a985 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+
+=== Pre-deployment contract regression ===
+Local staging demonstration | BLOCKED RELEASE | fraud-evidence-section5-20261210233933 at port 18081
+Candidate tag (proposed): fraud-evidence-checker:section5-blocked-20261210233933
+PASS health: HTTP 200 {"status": "ok"}
+[2026-12-10 23:39:40,119] INFO in app: case_check started
+[2026-12-10 23:39:40,119] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.136
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+[2026-12-10 23:39:40,119] INFO in app: case_check started
+[2026-12-10 23:39:40,119] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.057
+FAIL missing-channel: expected HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+  observed HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+[2026-12-10 23:39:40,121] INFO in app: case_check started
+[2026-12-10 23:39:40,121] INFO in app: case_check finished http_status=400 outcome=request_error duration_ms=0.201
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 3/4 passed
+TIMING ci.contract 200 ms (exit 1)
+PROMOTION BLOCKED: source contract failed before the image build.
+Pre-deployment CI exit code: 1
+Same running container and image: 6cb309eef9590a893e1ffe0549f6d0c72979320c46d31c2e78ec0bbd9437a985 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+Contract checks: 1/1 passed
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+Contract checks: 1/1 passed
+
+=== Staging-only contract regression ===
+PASS health: HTTP 200 {"status": "ok"}
+[2026-12-10 23:39:40,537] INFO in app: case_check started
+[2026-12-10 23:39:40,537] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.128
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+[2026-12-10 23:39:40,537] INFO in app: case_check started
+[2026-12-10 23:39:40,537] INFO in app: case_check finished http_status=200 outcome=missing_evidence duration_ms=0.059
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+[2026-12-10 23:39:40,538] INFO in app: case_check started
+[2026-12-10 23:39:40,538] INFO in app: case_check finished http_status=400 outcome=request_error duration_ms=0.336
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING ci.contract 199 ms (exit 0)
+TIMING ci.compose-source 59 ms (exit 0)
+TIMING ci.compose-staging 104 ms (exit 0)
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 295B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 80B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 2.45kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY app.py .
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:9df63cff77a7f5dde7d8b9d5f08b803dac9eb44758f24ba2a7b1bd780e1d81c6 done
+#10 exporting config sha256:318d68a89ff7cd8a7813a88270e5d74604749e3c3e5b18ea02d245a044fdf234 done
+#10 exporting attestation manifest sha256:093cdc1538613856547fbf13faf05e9af6b93c94bef68427a36ba3c80cedfa45 done
+#10 exporting manifest list sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed done
+#10 naming to docker.io/library/fraud-evidence-checker:section5-stage-fault-20261210233933 done
+#10 unpacking to docker.io/library/fraud-evidence-checker:section5-stage-fault-20261210233933 done
+#10 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/5jl27q846yi3q6q48xn1hnepc
+TIMING ci.build 606 ms (exit 0)
+Built release fraud-evidence-checker:section5-stage-fault-20261210233933 with image ID sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed
+Smoke testing exact image sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed at http://127.0.0.1:54661
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING ci.smoke 784 ms (exit 0)
+RELEASE CHECKS PASSED: fraud-evidence-checker:section5-stage-fault-20261210233933 sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed
+Running image ID: sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING staging.verify-previous 137 ms (exit 0)
+Recorded known-good release: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+Deploying fraud-evidence-checker:section5-stage-fault-20261210233933 sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed to fraud-evidence-section5-20261210233933 at 127.0.0.1:18081
+ Container fraud-evidence-section5-20261210233933-worker-1  Recreate
+ Container fraud-evidence-section5-20261210233933-worker-1  Recreated
+ Container fraud-evidence-section5-20261210233933-worker-1  Starting
+ Container fraud-evidence-section5-20261210233933-worker-1  Started
+ Container fraud-evidence-section5-20261210233933-worker-1  Waiting
+ Container fraud-evidence-section5-20261210233933-worker-1  Healthy
+TIMING staging.start 2095 ms (exit 0)
+Running image ID: sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+FAIL missing-channel: expected HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+  observed HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 3/4 passed
+TIMING staging.verify-candidate 211 ms (exit 1)
+STAGING REJECTED: fraud-evidence-checker:section5-stage-fault-20261210233933 sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed
+Rejected worker log excerpt:
+worker-1  | [2026-12-10 23:39:44,803] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.391
+worker-1  | [2026-12-10 23:39:45,051] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,054] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=3.605
+worker-1  | [2026-12-10 23:39:45,265] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,265] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.195
+worker-1  | [2026-12-10 23:39:45,474] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,474] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.340
+worker-1  | [2026-12-10 23:39:45,681] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,681] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.138
+worker-1  | [2026-12-10 23:39:45,699] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,699] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.268
+worker-1  | [2026-12-10 23:39:45,701] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,701] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.236
+worker-1  | [2026-12-10 23:39:45,703] INFO in app: case_check started
+worker-1  | [2026-12-10 23:39:45,711] INFO in app: case_check finished http_status=400 outcome=request_error duration_ms=7.708
+Restoring recorded image: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+ Container fraud-evidence-section5-20261210233933-worker-1  Recreate
+ Container fraud-evidence-section5-20261210233933-worker-1  Recreated
+ Container fraud-evidence-section5-20261210233933-worker-1  Starting
+ Container fraud-evidence-section5-20261210233933-worker-1  Started
+ Container fraud-evidence-section5-20261210233933-worker-1  Waiting
+ Container fraud-evidence-section5-20261210233933-worker-1  Healthy
+TIMING rollback.start 2135 ms (exit 0)
+Running image ID: sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 4/4 passed
+TIMING rollback.verify 164 ms (exit 0)
+ROLLBACK VERIFIED: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+Local staging demonstration | RESTORED RELEASE | fraud-evidence-section5-20261210233933 at port 18081
+STAGING REJECTED: fraud-evidence-checker:section5-stage-fault-20261210233933 sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed
+Restoring recorded image: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+TIMING rollback.start 2135 ms (exit 0)
+TIMING rollback.verify 164 ms (exit 0)
+ROLLBACK VERIFIED: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+Confirmed running image ID matches original known-good ID: sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+Contract checks: 1/1 passed
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+Contract checks: 1/1 passed
+
+=== Staging probe observations ===
+Monitor: http://127.0.0.1:18081; 0.20 s sleep between samples; per-request timeout 0.35 s
++  0.019 s | health=pass missing-channel=pass
++  1.045 s | health=connection-error-or-timeout missing-channel=not-checked
++  1.863 s | health=pass missing-channel=HTTP-200-body-or-status-mismatch
++  3.568 s | health=connection-error-or-timeout missing-channel=not-checked
++  4.386 s | health=pass missing-channel=pass
+Monitor summary: 31 samples in 6.453 s
+  15 samples | health=pass missing-channel=pass
+  8 samples | health=connection-error-or-timeout missing-channel=not-checked
+  8 samples | health=pass missing-channel=HTTP-200-body-or-status-mismatch
+
+=== Original release after the exercise ===
+Original container and image unchanged: fdcf02ce5df5718e4602b459efbcd29a84feb713ffb1d664a4fe36a53051cb43 sha256:5f7cc4eb6d039d297eec5b55dd3f496f7923e78daa104620a9939ca14b10e935
+PASS health: HTTP 200 {"status": "ok"}
+Contract checks: 1/1 passed
+app.py: OK
+Dockerfile: OK
+compose.yaml: OK
+README.md: OK
+requirements.txt: OK
+examples/complete.json: OK
+examples/fraud-evidence.csv: OK
+examples/malformed.json: OK
+examples/missing-channel.json: OK
+Local staging demonstration complete at 2026-12-10 23:39:49 UTC. Evidence: evidence/section5/run-20261210233933/

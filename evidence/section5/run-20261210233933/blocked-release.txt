@@ -1,0 +1,22 @@
+Local staging demonstration | BLOCKED RELEASE | fraud-evidence-section5-20261210233933 at port 18081
+Candidate tag (proposed): fraud-evidence-checker:section5-blocked-20261210233933
+PASS health: HTTP 200 {"status": "ok"}
+[2026-12-10 23:39:40,119] INFO in app: case_check started
+[2026-12-10 23:39:40,119] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.136
+PASS complete: HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+[2026-12-10 23:39:40,119] INFO in app: case_check started
+[2026-12-10 23:39:40,119] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=0.057
+FAIL missing-channel: expected HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+  observed HTTP 200 {"case_id": "DEMO-001", "missing_fields": [], "reason": "All required fields are present.", "status": "ready_for_review"}
+[2026-12-10 23:39:40,121] INFO in app: case_check started
+[2026-12-10 23:39:40,121] INFO in app: case_check finished http_status=400 outcome=request_error duration_ms=0.201
+PASS malformed: HTTP 400 {"error": "Send one JSON object with Content-Type application/json."}
+Contract checks: 3/4 passed
+TIMING ci.contract 200 ms (exit 1)
+PROMOTION BLOCKED: source contract failed before the image build.
+Pre-deployment CI exit code: 1
+Same running container and image: 6cb309eef9590a893e1ffe0549f6d0c72979320c46d31c2e78ec0bbd9437a985 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+Contract checks: 1/1 passed
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+Contract checks: 1/1 passed

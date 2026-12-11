@@ -1,0 +1,59 @@
+STEP 5 | Fixtures (local client timings)
+
+complete.json
+{"case_id":"DEMO-001","missing_fields":[],"reason":"All required fields are present.","status":"ready_for_review"}
+
+HTTP 200 | 0.008513s
+
+missing-channel.json
+{"case_id":"DEMO-001","missing_fields":["transaction_channel"],"reason":"Required fields are missing.","status":"missing_evidence"}
+
+HTTP 200 | 0.004057s
+
+malformed.json
+{"error":"Send one JSON object with Content-Type application/json."}
+
+HTTP 400 | 0.003087s
+
+STEP 4 | Worker request logs (local server timings)
+worker-1  | [2026-12-10 22:17:51,962] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=3.206
+worker-1  | [2026-12-10 22:17:51,975] INFO in app: case_check finished http_status=200 outcome=missing_evidence duration_ms=0.506
+worker-1  | [2026-12-10 22:17:51,986] INFO in app: case_check finished http_status=400 outcome=request_error duration_ms=0.560
+
+STEP 5 | Stop during request body upload
+worker-1  | [2026-12-10 22:17:52,327] INFO in app: case_check started
+Confirmed: worker entered POST handler and curl was still active.
+ Container fraud-evidence-checker-worker-1  Stopping
+ Container fraud-evidence-checker-worker-1  Stopped
+curl: (55) Send failure: Broken pipe
+
+HTTP 000 | 3.004942s
+In-flight curl exit code: 55
+Stopped worker: exited, process exit=137, OOMKilled=false
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+
+HTTP 000 | 0.000138s
+Stopped-worker health curl exit code: 7
+
+Restart and retry
+ Container fraud-evidence-checker-worker-1  Starting
+ Container fraud-evidence-checker-worker-1  Started
+ Container fraud-evidence-checker-worker-1  Waiting
+ Container fraud-evidence-checker-worker-1  Healthy
+NAME                              STATUS                    PORTS
+fraud-evidence-checker-worker-1   Up 10 seconds (healthy)   127.0.0.1:18080->8080/tcp
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 10 Dec 2026 22:18:06 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 16
+
+{"status":"ok"}
+
+HTTP 200 | 0.002606s
+{"case_id":"DEMO-001","missing_fields":[],"reason":"All required fields are present.","status":"ready_for_review"}
+
+HTTP 200 | 0.003333s
+worker-1  | [2026-12-10 22:18:06,252] INFO in app: case_check started
+worker-1  | [2026-12-10 22:18:06,253] INFO in app: case_check finished http_status=200 outcome=ready_for_review duration_ms=1.221

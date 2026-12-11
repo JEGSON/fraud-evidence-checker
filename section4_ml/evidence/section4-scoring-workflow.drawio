@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="section4-scoring" name="Review prioritisation">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1180" pageHeight="621" grid="1" html="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="local-panel" value="" parent="1" vertex="1" style="rounded=1;arcSize=10;pointerEvents=0;fillColor=#EDF4F9;strokeColor=#C4D7E4;">
+          <mxGeometry as="geometry" x="28" y="90" width="1124" height="153" />
+        </mxCell>
+        <mxCell id="cloud-panel" value="" parent="1" vertex="1" style="rounded=1;arcSize=10;pointerEvents=0;fillColor=#F0F7F3;strokeColor=#B6D2C2;">
+          <mxGeometry as="geometry" x="28" y="267" width="1124" height="326" />
+        </mxCell>
+        <mxCell id="title" value="Fraud review prioritisation workflow" parent="1" vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=32;fontColor=#173041;fontStyle=1;">
+          <mxGeometry as="geometry" x="28" y="20" width="1124" height="48" />
+        </mxCell>
+        <mxCell id="local-heading" value="Tested locally" parent="1" vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=21;fontColor=#275574;fontStyle=1;">
+          <mxGeometry as="geometry" x="58" y="108" width="900" height="31" />
+        </mxCell>
+        <mxCell id="cloud-heading" value="Proposed Azure integration" parent="1" vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=21;fontColor=#31705E;fontStyle=1;">
+          <mxGeometry as="geometry" x="58" y="289" width="920" height="33" />
+        </mxCell>
+        <mxCell id="feature-gap" value="Section 3 supplies evidence completeness.&lt;br&gt;A bank feature mapping must be validated." parent="1" vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#31705E;fontStyle=0;">
+          <mxGeometry as="geometry" x="54" y="463" width="350" height="80" />
+        </mxCell>
+        <mxCell id="held-out" value="&lt;b&gt;Held-out public record&lt;/b&gt;&lt;br&gt;V1–V28 and Amount" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=15;fontColor=#173041;fillColor=#FFFFFF;strokeColor=#275574;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="62" y="151" width="260" height="65" />
+        </mxCell>
+        <mxCell id="local-score" value="&lt;b&gt;Local Python scorer&lt;/b&gt;&lt;br&gt;score.py and versioned model.json" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=15;fontColor=#173041;fillColor=#FFFFFF;strokeColor=#275574;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="459" y="151" width="260" height="65" />
+        </mxCell>
+        <mxCell id="local-result" value="&lt;b&gt;Scoring output&lt;/b&gt;&lt;br&gt;Model score, version and queue" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=15;fontColor=#173041;fillColor=#FFFFFF;strokeColor=#275574;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="856" y="151" width="262" height="65" />
+        </mxCell>
+        <mxCell id="eligible" value="&lt;b&gt;Eligible case&lt;/b&gt;&lt;br&gt;Section 2 queue&lt;br&gt;Case reference and version" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=15;fontColor=#173041;fillColor=#FFFFFF;strokeColor=#31705E;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="52" y="342" width="210" height="82" />
+        </mxCell>
+        <mxCell id="retrieval" value="&lt;b&gt;Authorised retrieval&lt;/b&gt;&lt;br&gt;Case-scoped identity&lt;br&gt;Scoring-time features" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=15;fontColor=#173041;fillColor=#FFFFFF;strokeColor=#31705E;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="328" y="342" width="232" height="82" />
+        </mxCell>
+        <mxCell id="service" value="&lt;b&gt;Versioned scoring service&lt;/b&gt;&lt;br&gt;Azure Container Apps&lt;br&gt;Internal ingress" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=15;fontColor=#173041;fillColor=#FFFFFF;strokeColor=#31705E;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="626" y="342" width="232" height="82" />
+        </mxCell>
+        <mxCell id="specialist" value="&lt;b&gt;Specialist workspace&lt;/b&gt;&lt;br&gt;Priority or ordinary queue&lt;br&gt;Specialist decides" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=15;fontColor=#173041;fillColor=#FFFFFF;strokeColor=#31705E;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="924" y="342" width="204" height="82" />
+        </mxCell>
+        <mxCell id="fallback" value="&lt;b&gt;Ordinary manual review&lt;/b&gt;&lt;br&gt;Keep the case available" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=15;fontColor=#173041;fillColor=#FFF7ED;strokeColor=#9A5A1D;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="638" y="504" width="273" height="60" />
+        </mxCell>
+        <mxCell id="path-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#275574;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="held-out" target="local-score" edge="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="path-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#275574;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="local-score" target="local-result" edge="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="path-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#31705E;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="eligible" target="retrieval" edge="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="path-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#31705E;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="retrieval" target="service" edge="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="path-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#31705E;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="service" target="specialist" edge="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="path-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9A5A1D;exitX=0.5;exitY=1;entryX=0;entryY=0.5;dashed=1;dashPattern=5 4;" parent="1" source="retrieval" target="fallback" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="444" y="534" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label-5" value="Features unavailable" parent="1" vertex="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#9A5A1D;">
+          <mxGeometry as="geometry" x="453" y="510" width="158" height="20" />
+        </mxCell>
+        <mxCell id="path-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9A5A1D;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=5 4;" parent="1" source="service" target="fallback" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="742" y="454" />
+              <mxPoint x="774.5" y="454" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label-6" value="Scoring fails" parent="1" vertex="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#9A5A1D;">
+          <mxGeometry as="geometry" x="751" y="462" width="158" height="20" />
+        </mxCell>
+        <mxCell id="path-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9A5A1D;exitX=1;exitY=0.5;entryX=0.5;entryY=1;dashed=1;dashPattern=5 4;" parent="1" source="fallback" target="specialist" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1026" y="534" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

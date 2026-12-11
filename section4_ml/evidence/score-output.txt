@@ -1,0 +1,26 @@
+$ .venv/bin/python score.py --input data/held_out_features.json --benchmark 1000
+Required input fields: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, Amount
+{
+  "model_version": "ulb-logreg-v1-99c46d36f1a1",
+  "score": 0.00040006094646670453,
+  "threshold": 0.1448552403525558,
+  "queue": "ordinary_review"
+}
+Local in-process scoring only, 1000 warmed calls, median=0.003875 ms, p95=0.003959 ms
+
+$ printf "{}" | .venv/bin/python score.py --input /dev/stdin
+Required input fields: V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, Amount
+{
+  "model_version": "ulb-logreg-v1-99c46d36f1a1",
+  "score": null,
+  "queue": "ordinary_review",
+  "reason": "required_features_unavailable_or_input_schema_invalid"
+}
+
+$ .venv/bin/python score.py --input data/held_out_features.json --model data/intentionally-missing-model.json
+{
+  "model_version": null,
+  "score": null,
+  "queue": "ordinary_review",
+  "reason": "scoring_model_unavailable"
+}

@@ -1,0 +1,4 @@
+case_id,amount_gbp,transaction_channel,review_status
+DEMO-001,245.00,online,pending_review
+DEMO-002,18.50,contactless,reviewed
+DEMO-003,720.00,online,pending_review

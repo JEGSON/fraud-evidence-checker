@@ -1,0 +1,10 @@
+Monitor: http://127.0.0.1:18081; 0.20 s sleep between samples; per-request timeout 0.35 s
++  0.019 s | health=pass missing-channel=pass
++  1.045 s | health=connection-error-or-timeout missing-channel=not-checked
++  1.863 s | health=pass missing-channel=HTTP-200-body-or-status-mismatch
++  3.568 s | health=connection-error-or-timeout missing-channel=not-checked
++  4.386 s | health=pass missing-channel=pass
+Monitor summary: 31 samples in 6.453 s
+  15 samples | health=pass missing-channel=pass
+  8 samples | health=connection-error-or-timeout missing-channel=not-checked
+  8 samples | health=pass missing-channel=HTTP-200-body-or-status-mismatch

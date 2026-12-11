@@ -1,0 +1,11 @@
+Local staging demonstration | RESTORED RELEASE | fraud-evidence-section5-20261210233933 at port 18081
+STAGING REJECTED: fraud-evidence-checker:section5-stage-fault-20261210233933 sha256:007d82041d08971d640e653a3dc12fcd4af761bd01d6d912daaa15c579805eed
+Restoring recorded image: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+TIMING rollback.start 2135 ms (exit 0)
+TIMING rollback.verify 164 ms (exit 0)
+ROLLBACK VERIFIED: fraud-evidence-checker:section5-good-20261210233933 sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+Confirmed running image ID matches original known-good ID: sha256:125ee935a2551e8f983cee80d6414897a886c1ef38595527fdf1f5da3af65d1e
+PASS health: HTTP 200 {"status": "ok"}
+Contract checks: 1/1 passed
+PASS missing-channel: HTTP 200 {"case_id": "DEMO-001", "missing_fields": ["transaction_channel"], "reason": "Required fields are missing.", "status": "missing_evidence"}
+Contract checks: 1/1 passed
